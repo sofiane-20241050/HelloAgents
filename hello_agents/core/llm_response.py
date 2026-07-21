@@ -36,7 +36,7 @@ class LLMResponse:
     model: str
     """实际使用的模型名称"""
     
-    usage: Dict[str, int] = field(default_factory=dict)
+    usage: Dict[str, int] = field(default_factory=dict)  # 避免可变默认值共享  
     """Token使用统计: {"prompt_tokens": 100, "completion_tokens": 50, "total_tokens": 150}"""
     
     latency_ms: int = 0
