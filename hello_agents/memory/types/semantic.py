@@ -408,7 +408,7 @@ class SemanticMemory(BaseMemory):
                     # 查找相关实体
                     related_entities = self.graph_store.find_related_entities(
                         entity_id=entity.entity_id,
-                        max_depth=2,
+                        max_depth=2,  # 两跳
                         limit=20
                     )
                     
@@ -589,6 +589,7 @@ class SemanticMemory(BaseMemory):
     
     def _extract_entities(self, text: str) -> List[Entity]:
         """智能多语言实体提取"""
+        # spaCy 的 NER pipeline
         entities = []
         
         # 检测文本语言
@@ -735,7 +736,7 @@ class SemanticMemory(BaseMemory):
                 relations.append(Relation(
                     from_entity=entity1.entity_id,
                     to_entity=entity2.entity_id,
-                    relation_type="CO_OCCURS",
+                    relation_type="CO_OCCURS",  # 关系全用共现
                     strength=0.5,
                     evidence=text[:100]
                 ))

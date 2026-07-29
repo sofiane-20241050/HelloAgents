@@ -283,6 +283,7 @@ class SimpleAgent(Agent):
         while current_iteration < max_tool_iterations:
             # 调用LLM
             response = self.llm.invoke(messages, **kwargs)
+            print(f"LLM RAw Response: {response}")
 
             # 检查是否有工具调用
             tool_calls = self._parse_tool_calls(response)
@@ -291,7 +292,7 @@ class SimpleAgent(Agent):
                 # 执行所有工具调用并收集结果
                 tool_results = []
                 clean_response = response
-
+                print(f"Tool Calls: {tool_calls}")
                 # 构建包含工具结果的消息
                 messages.append({"role": "assistant", "content": clean_response})
 
